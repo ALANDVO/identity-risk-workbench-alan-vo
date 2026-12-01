@@ -32,6 +32,9 @@ def parse_policy(data: dict | None) -> Policy:
             raise ValueError("Each toxic pair needs name, left and right")
         if any(not isinstance(p[k], str) for p in pairs for k in ("name", "left", "right")):
             raise ValueError("Toxic pair fields must be strings")
+        names = [p["name"] for p in pairs]
+        if len(set(names)) != len(names):
+            raise ValueError("Toxic pair names must be unique")
         values["toxic_pairs"] = tuple(ToxicPair(**p) for p in pairs)
     policy = Policy(**values)
     validate_policy(policy)
