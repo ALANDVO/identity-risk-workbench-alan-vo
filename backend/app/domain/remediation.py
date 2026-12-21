@@ -62,7 +62,8 @@ def preview(snapshot: Snapshot, actions: list[dict], policy: Policy | None = Non
         else:
             raise PlanFailure(f"Action {index}: unsupported action")
         identities[identity_id] = identity
-        normalized.append(action.copy())
+        # Normalize key order for stable output (same logical action → same key order)
+        normalized.append(dict(sorted(action.items())))
     before = analyze(snapshot, policy)
     after = analyze(replace(snapshot, identities=tuple(identities.values())), policy)
     old = {f["id"]: f for f in before["findings"]}
