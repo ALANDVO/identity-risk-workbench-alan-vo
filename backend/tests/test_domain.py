@@ -144,6 +144,9 @@ def test_assign_service_owner_resolves_orphan():
     [{"kind": "remove_group", "identity_id": "a", "value": "group\ud800"}],
     [{"kind": "remove_group", "identity_id": ["a"], "value": "nested"}],
     [{"kind": "remove_group", "identity_id": 7, "value": "nested"}],
+    [{"kind": "remove_group", "identity_id": True, "value": "nested"}],
+    [{"kind": "remove_group", "identity_id": False, "value": "nested"}],
+    [{"kind": "remove_group", "identity_id": None, "value": "nested"}],
     [{"kind": "disable", "identity_id": "a", "value": "extra"}],
     [{"kind": "disable", "identity_id": "a"}] * 2,
 ])
